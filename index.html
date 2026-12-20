@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FHS — Força e Honra School | Cursos para Polícia Militar</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23060a06'/%3E%3Cpath d='M16 4l10 4v7c0 6-4 10-10 13C10 25 6 21 6 15V8z' fill='none' stroke='%23a3be44' stroke-width='2'/%3E%3C/svg%3E">
+  <meta name="description" content="Método completo de preparação para Cabos e Sargentos da Polícia Militar: mente, corpo e técnica, com aulas objetivas, simulados, treino físico, nutrição e professores especialistas.">
+  <meta name="theme-color" content="#060a06">
+  <meta name="color-scheme" content="dark">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="FHS — Força e Honra School">
+  <meta property="og:title" content="FHS — Força e Honra School | Cursos para Polícia Militar">
+  <meta property="og:description" content="Promoção não é sorte. É preparo. Método completo para aprovação de Cabos e Sargentos, na prova e na prática.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Michroma&display=swap">
+  <link rel="stylesheet" href="./styles.css">
+  <noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
+</head>
+<body>
+  <a class="skip-link" href="#inicio">Pular para o conteúdo</a>
+  <!-- Canvas fixo da animação de câmera no scroll -->
+  <canvas id="stage" aria-hidden="true"></canvas>
+  <div class="canvas-scrim" aria-hidden="true"></div>
+
+  <!-- Biblioteca de ícones SVG táticos -->
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+    <symbol id="ico-check" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="10" fill="rgba(163,190,68,0.16)" stroke="currentColor" stroke-width="1.8"/>
+      <path d="M8 12.2l2.7 2.8L16.4 9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+
+    <symbol id="ico-brain" viewBox="0 0 24 24">
+      <path d="M9.5 4.5a3 3 0 00-3 3v.3a3 3 0 00-1.5 5.4A3.2 3.2 0 006.8 19a3 3 0 005.2-.7V5.5a2.5 2.5 0 00-2.5-1z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M14.5 4.5a3 3 0 013 3v.3a3 3 0 011.5 5.4 3.2 3.2 0 01-1.8 5.8 3 3 0 01-5.2-.7V5.5a2.5 2.5 0 012.5-1z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M9.2 10.5c1.1 0 1.8.6 1.8 1.5s-.7 1.5-1.8 1.5M14.8 10.5c-1.1 0-1.8.6-1.8 1.5s.7 1.5 1.8 1.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+    </symbol>
+
+    <symbol id="ico-body" viewBox="0 0 24 24">
+      <circle cx="12" cy="5" r="2.2" fill="none" stroke="currentColor" stroke-width="1.7"/>
+      <path d="M5 10l4 1h6l4-1M9 11l-1 9M15 11l1 9M9 15h6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M12 11v4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+    </symbol>
+
+    <symbol id="ico-target" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.7"/>
+      <circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="1.7"/>
+      <circle cx="12" cy="12" r="1.4" fill="currentColor"/>
+      <path d="M12 1.8v3.2M12 19v3.2M1.8 12h3.2M19 12h3.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+    </symbol>
+
+    <symbol id="ico-book" viewBox="0 0 24 24">
+      <path d="M4 5.5A2.5 2.5 0 016.5 3H12v18H6.5A2.5 2.5 0 014 18.5zM20 5.5A2.5 2.5 0 0017.5 3H12v18h5.5a2.5 2.5 0 002.5-2.5z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+      <path d="M7.5 8h2M7.5 11.5h2M14.5 8h2M14.5 11.5h2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+    </symbol>
+
+    <symbol id="ico-nutrition" viewBox="0 0 24 24">
+      <path d="M12 6c1.5-2.5 4.2-3 5.5-2.5C17.8 5.5 16 8 12 8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+      <path d="M12 8.5c-2.8-1.5-6.5.2-6.5 5 0 4.5 3.3 7.5 5.4 7.5.6 0 1-.2 1.1-.2s.5.2 1.1.2c2.1 0 5.4-3 5.4-7.5 0-4.8-3.7-6.5-6.5-5z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+    </symbol>
+
+    <symbol id="ico-dumbbell" viewBox="0 0 24 24">
+      <path d="M6.5 7v10M17.5 7v10M3.5 9.5v5M20.5 9.5v5M6.5 12h11" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+    </symbol>
+
+    <symbol id="ico-user" viewBox="0 0 24 24">
+      <circle cx="12" cy="8" r="3.6" fill="none" stroke="currentColor" stroke-width="1.7"/>
+      <path d="M5 20a7 7 0 0114 0" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+    </symbol>
+
+    <symbol id="ico-gift" viewBox="0 0 24 24">
+      <rect x="3" y="8" width="18" height="4" rx="1" fill="none" stroke="currentColor" stroke-width="1.7"/>
+      <path d="M5 12v8a1 1 0 001 1h12a1 1 0 001-1v-8M12 8v13" fill="none" stroke="currentColor" stroke-width="1.7"/>
+      <path d="M12 8H8.5a2 2 0 110-4c2.2 0 3.5 4 3.5 4zm0 0h3.5a2 2 0 100-4c-2.2 0-3.5 4-3.5 4z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+    </symbol>
+
+    <symbol id="ico-shield-check" viewBox="0 0 24 24">
+      <path d="M12 2.5L4 6v6.2c0 5.1 3.4 8.7 8 9.8 4.6-1.1 8-4.7 8-9.8V6l-8-3.5z" fill="rgba(163,190,68,0.14)" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+      <path d="M8.5 12.2l2.4 2.5 4.8-5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+
+    <symbol id="ico-play" viewBox="0 0 24 24">
+      <path d="M7 5.5l12 6.5-12 6.5z" fill="currentColor"/>
+    </symbol>
+  </svg>
+
+  <!-- Navbar fixa translúcida -->
+  <header class="navbar" id="navbar">
+    <div class="nav-inner">
+      <a class="brand" href="#inicio" aria-label="FHS — Força e Honra School">
+        <img class="brand-lockup" src="./marca/FHS_Marca_branco_2.png" alt="FHS — Força e Honra School">
+      </a>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#inicio" class="active">Início</a></li>
+        <li><a href="#pilares">Pilares</a></li>
+        <li><a href="#receber">Plataforma</a></li>
+        <li><a href="#criador">Criador</a></li>
+        <li><a href="#professores">Professores</a></li>
+        <li><a href="#depoimentos">Testemunhos</a></li>
+        <li><a href="#investimento">Investimento</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <a class="btn btn-olive btn-sm" href="#investimento">Quero ser promovido</a>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="navLinks">
+          <svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 6h18M3 12h18M3 18h18"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Todas as seções sobre a animação de scroll -->
+  <main class="site-content">
+
+    <!-- 1. HERO (Página 1 do PDF) -->
+    <section class="hero" id="inicio">
+      <div class="container">
+        <div class="hero-inner reveal is-visible">
+          <img class="hero-emblem" src="./marca/FHS_Marca_branco_1.png" alt="FHS">
+          <p class="hero-kicker">Um método completo para aprovação de Cabos e Sargentos, na prova e na prática.</p>
+          <h1 class="hero-title">
+            Você não é promovido por falta de tempo ou oportunidade, e sim por <span class="accent">falta de preparo.</span>
+          </h1>
+
+          <ul class="hero-checklist">
+            <li><svg aria-hidden="true" focusable="false" class="check-svg"><use href="#ico-check"/></svg><span>Você estuda e não evolui?</span></li>
+            <li><svg aria-hidden="true" focusable="false" class="check-svg"><use href="#ico-check"/></svg><span>Sente que está ficando pra trás enquanto outros são aprovados?</span></li>
+            <li><svg aria-hidden="true" focusable="false" class="check-svg"><use href="#ico-check"/></svg><span>Vive cansado, sem direção e sem resultado?</span></li>
+            <li><svg aria-hidden="true" focusable="false" class="check-svg"><use href="#ico-check"/></svg><span>Já tentou estudar sozinho e não funcionou?</span></li>
+            <li><svg aria-hidden="true" focusable="false" class="check-svg"><use href="#ico-check"/></svg><span><strong>O problema não é você…</strong> É a falta de um método que funcione na sua realidade militar.</span></li>
+          </ul>
+
+          <div class="hero-cta">
+            <a href="#investimento" class="btn btn-olive btn-lg">Quero ser promovido agora</a>
+          </div>
+          <p class="hero-note">Assista com atenção. Isso pode mudar o rumo da sua carreira</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. OS 3 PILARES (Páginas 2 e 3 do PDF) -->
+    <section class="section" id="pilares">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker">Um método completo para aprovação de Cabos e Sargentos, na prova e na prática.</span>
+          <h2 class="section-title">Esse não é só mais um curso. É um sistema completo de preparação baseado em 3 pilares</h2>
+          <div class="section-rule"></div>
+        </div>
+
+        <div class="pillars-grid">
+          <article class="pillar-card reveal reveal-delay-1">
+            <div class="pillar-icon-wrap"><svg aria-hidden="true" focusable="false"><use href="#ico-brain"/></svg></div>
+            <h3 class="pillar-title">Mente</h3>
+            <p class="pillar-desc">
+              Estratégias de estudo eficientes. Disciplina e foco inabalável. Mentalidade de crescimento.
+            </p>
+          </article>
+
+          <article class="pillar-card reveal reveal-delay-2">
+            <div class="pillar-icon-wrap"><svg aria-hidden="true" focusable="false"><use href="#ico-body"/></svg></div>
+            <h3 class="pillar-title">Corpo</h3>
+            <p class="pillar-desc">
+              Treinos físicos direcionados. Condicionamento para provas e rotina militar. Energia e resistência no dia a dia. Guia nutricional.
+            </p>
+          </article>
+
+          <article class="pillar-card reveal reveal-delay-3">
+            <div class="pillar-icon-wrap"><svg aria-hidden="true" focusable="false"><use href="#ico-target"/></svg></div>
+            <h3 class="pillar-title">Técnica</h3>
+            <p class="pillar-desc">
+              Conteúdo direcionado para prova. Simulados. Materiais de apoio. Fundamentos do tiro.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. O QUE VOCÊ VAI RECEBER (Páginas 3 e 4 do PDF) -->
+    <section class="section" id="receber">
+      <div class="container">
+        <div class="section-header reveal">
+          <h2 class="section-title">O que você vai receber</h2>
+          <p class="section-subtitle">
+            Você não entra em um curso, entra em uma preparação completa em nossa Plataforma Força e Honra School.
+          </p>
+          <div class="section-rule"></div>
+        </div>
+
+        <div class="receive-grid">
+          <div class="receive-item reveal reveal-delay-1">
+            <svg aria-hidden="true" focusable="false" class="check-svg"><use href="#ico-check"/></svg>
+            <span>Planilhas de estudo prontas</span>
+          </div>
+          <div class="receive-item reveal reveal-delay-2">
+            <svg aria-hidden="true" focusable="false" class="check-svg"><use href="#ico-check"/></svg>
+            <span>Cronograma estratégico</span>
+          </div>
+          <div class="receive-item reveal reveal-delay-3">
+            <svg aria-hidden="true" focusable="false" class="check-svg"><use href="#ico-check"/></svg>
+            <span>Aulas objetivas e diretas</span>
+          </div>
+          <div class="receive-item reveal reveal-delay-4">
+            <svg aria-hidden="true" focusable="false" class="check-svg"><use href="#ico-check"/></svg>
+            <span>Treinamento físico aplicado</span>
+          </div>
+          <div class="receive-item reveal reveal-delay-1">
+            <svg aria-hidden="true" focusable="false" class="check-svg"><use href="#ico-check"/></svg>
+            <span>Preparação mental</span>
+          </div>
+          <div class="receive-item reveal reveal-delay-2">
+            <svg aria-hidden="true" focusable="false" class="check-svg"><use href="#ico-check"/></svg>
+            <span>Fundamentos do tiro</span>
+          </div>
+          <div class="receive-item reveal reveal-delay-3">
+            <svg aria-hidden="true" focusable="false" class="check-svg"><use href="#ico-check"/></svg>
+            <span>Plataforma completa</span>
+          </div>
+          <div class="receive-item reveal reveal-delay-4">
+            <svg aria-hidden="true" focusable="false" class="check-svg"><use href="#ico-check"/></svg>
+            <span>Acesso vitalício para os primeiros</span>
+          </div>
+        </div>
+
+        <div class="modules-row">
+          <article class="module-card reveal reveal-delay-1">
+            <div class="module-art"><svg aria-hidden="true" focusable="false"><use href="#ico-target"/></svg></div>
+            <div>
+              <h3 class="module-title">Aula de Tiro</h3>
+              <p class="module-sub">Melhore sua pontaria</p>
+            </div>
+          </article>
+
+          <article class="module-card reveal reveal-delay-2">
+            <div class="module-art"><svg aria-hidden="true" focusable="false"><use href="#ico-book"/></svg></div>
+            <div>
+              <h3 class="module-title">Foco e Mentalidade de Estudo</h3>
+              <p class="module-sub">Tenha sucesso nos estudos</p>
+            </div>
+          </article>
+
+          <article class="module-card reveal reveal-delay-3">
+            <div class="module-art"><svg aria-hidden="true" focusable="false"><use href="#ico-nutrition"/></svg></div>
+            <div>
+              <h3 class="module-title">Plano de Nutrição</h3>
+              <p class="module-sub">Melhore sua dieta</p>
+            </div>
+          </article>
+
+          <article class="module-card reveal reveal-delay-4">
+            <div class="module-art"><svg aria-hidden="true" focusable="false"><use href="#ico-dumbbell"/></svg></div>
+            <div>
+              <h3 class="module-title">Planilha de Treino Físico</h3>
+              <p class="module-sub">Monitore seus resultados</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="highlights-duo">
+          <div class="highlight-strip reveal reveal-delay-1">
+            <div class="highlight-icon"><svg aria-hidden="true" focusable="false"><use href="#ico-user"/></svg></div>
+            <div>
+              <div class="highlight-title">Professores Especialistas</div>
+              <p class="highlight-desc">Profissionais renomados em suas áreas.</p>
+            </div>
+          </div>
+
+          <div class="highlight-strip reveal reveal-delay-2">
+            <div class="highlight-icon"><svg aria-hidden="true" focusable="false"><use href="#ico-target"/></svg></div>
+            <div>
+              <div class="highlight-title">Foco no que importa</div>
+              <p class="highlight-desc">Evolução física, mental e profissional.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="decision-banner reveal">
+          <svg aria-hidden="true" focusable="false"><use href="#ico-target"/></svg>
+          <span>A decisão é simples: Ou você continua onde está… Ou começa agora a construir sua promoção.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. SOBRE O CRIADOR (Páginas 4 e 5 do PDF) -->
+    <section class="section" id="criador">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker">Quem está por trás do método</span>
+          <h2 class="section-title">Sobre o Criador</h2>
+          <div class="section-rule"></div>
+        </div>
+
+        <div class="creator-card reveal">
+          <img class="creator-emblem" loading="lazy" decoding="async" src="./marca/FHS_Marca_branco_1.png" alt="FHS">
+          <h3 class="creator-name">1º Sgt Daniel Servinskys</h3>
+          <p class="creator-bio">
+            Militar há <strong>23 anos</strong>, sendo <strong>12 no BOPE</strong>, 7 anos como Operador Tático e 5 anos como Explosivista, com especialização no BOPE de Brasília. E que vive na prática o que ensina.
+          </p>
+
+          <ul class="creator-specs">
+            <li><svg aria-hidden="true" focusable="false" class="check-svg"><use href="#ico-check"/></svg><span>Instrutor de Tiro</span></li>
+            <li><svg aria-hidden="true" focusable="false" class="check-svg"><use href="#ico-check"/></svg><span>Gerenciamento de Incidentes</span></li>
+            <li><svg aria-hidden="true" focusable="false" class="check-svg"><use href="#ico-check"/></svg><span>Defesa Pessoal</span></li>
+            <li><svg aria-hidden="true" focusable="false" class="check-svg"><use href="#ico-check"/></svg><span>Menor Potencial Ofensivo</span></li>
+            <li><svg aria-hidden="true" focusable="false" class="check-svg"><use href="#ico-check"/></svg><span>Graduação e Pós-Graduação em Gestão Pública</span></li>
+            <li><svg aria-hidden="true" focusable="false" class="check-svg"><use href="#ico-check"/></svg><span>Pós-Graduação em Neurociência da Aprendizagem</span></li>
+          </ul>
+
+          <p class="creator-method">
+            Criador de um método direto, sem enrolação, focado em resultado real.
+          </p>
+
+          <blockquote class="creator-quote">
+            <p>“Eu não preparo qualquer um. Eu preparo quem quer evoluir e ser promovido.”</p>
+            <span>Porque as Palavras Convencem, mas os Exemplos Arrastam.</span>
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. PROFESSORES ESPECIALISTAS (Páginas 5, 6 e 7 do PDF) -->
+    <section class="section" id="professores">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker">Você não vai aprender com amadores, e sim com os melhores</span>
+          <h2 class="section-title">Professores Especialistas</h2>
+          <div class="section-rule"></div>
+        </div>
+
+        <div class="teachers-grid">
+          <article class="teacher-card reveal reveal-delay-1">
+            <div class="teacher-head">
+              <div class="teacher-badge">TN</div>
+              <h3 class="teacher-name">Tenente Nepomuceno</h3>
+            </div>
+            <p class="teacher-desc">
+              Licenciatura em Ciências com habilitação em Matemática. Pós em educação e gramática. Coordenador e professor de Matemática e Português para concursos públicos em geral há 35 anos.
+            </p>
+          </article>
+
+          <article class="teacher-card reveal reveal-delay-2">
+            <div class="teacher-head">
+              <div class="teacher-badge">DG</div>
+              <h3 class="teacher-name">Dr. Gustavo</h3>
+            </div>
+            <p class="teacher-desc">
+              Policial Militar por 10 anos e Advogado especialista na matéria de Conhecimentos Profissionais.
+            </p>
+          </article>
+
+          <article class="teacher-card reveal reveal-delay-3">
+            <div class="teacher-head">
+              <div class="teacher-badge">CG</div>
+              <h3 class="teacher-name">Sgt Cristiano Gonçalves</h3>
+            </div>
+            <p class="teacher-desc">
+              Gateano e Nutricionista. Especialista em alimentação para alta performance.
+            </p>
+          </article>
+
+          <article class="teacher-card reveal reveal-delay-1">
+            <div class="teacher-head">
+              <div class="teacher-badge">TC</div>
+              <h3 class="teacher-name">Tenente Clímaco</h3>
+            </div>
+            <p class="teacher-desc">
+              (Caveira e Gateano) Especialista em condicionamento físico.
+            </p>
+          </article>
+
+          <article class="teacher-card reveal reveal-delay-2">
+            <div class="teacher-head">
+              <div class="teacher-badge">CE</div>
+              <h3 class="teacher-name">Cabo Edson</h3>
+            </div>
+            <p class="teacher-desc">
+              Psicólogo e Negociador do GATE. Especialista em controle emocional, foco e tomada de decisão.
+            </p>
+          </article>
+
+          <article class="teacher-card reveal reveal-delay-3">
+            <div class="teacher-head">
+              <div class="teacher-badge">PF</div>
+              <h3 class="teacher-name">Professor Franklin</h3>
+            </div>
+            <p class="teacher-desc">
+              Raciocínio Lógico e Informática.
+            </p>
+          </article>
+
+          <article class="teacher-card teacher-card-featured reveal reveal-delay-2">
+            <div class="teacher-head">
+              <div class="teacher-badge">PM</div>
+              <h3 class="teacher-name">Perito Criminal Matheus</h3>
+            </div>
+            <p class="teacher-desc">
+              Especialista em mentalidade e técnicas de estudo.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. BÔNUS (Página 7 do PDF) -->
+    <section class="section" id="bonus">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker">Incluído na sua inscrição</span>
+          <h2 class="section-title">Bônus</h2>
+          <div class="section-rule"></div>
+        </div>
+
+        <div class="bonus-grid">
+          <article class="bonus-card reveal reveal-delay-1">
+            <div class="bonus-icon"><svg aria-hidden="true" focusable="false"><use href="#ico-gift"/></svg></div>
+            <div>
+              <div class="bonus-label">Bônus 01</div>
+              <h3 class="bonus-title">Plano de Estudo</h3>
+            </div>
+          </article>
+
+          <article class="bonus-card reveal reveal-delay-2">
+            <div class="bonus-icon"><svg aria-hidden="true" focusable="false"><use href="#ico-gift"/></svg></div>
+            <div>
+              <div class="bonus-label">Bônus 02</div>
+              <h3 class="bonus-title">Plano de Treino Físico</h3>
+            </div>
+          </article>
+
+          <article class="bonus-card reveal reveal-delay-3">
+            <div class="bonus-icon"><svg aria-hidden="true" focusable="false"><use href="#ico-gift"/></svg></div>
+            <div>
+              <div class="bonus-label">Bônus 03</div>
+              <h3 class="bonus-title">Plano de Mentalidade</h3>
+            </div>
+          </article>
+
+          <article class="bonus-card reveal reveal-delay-1">
+            <div class="bonus-icon"><svg aria-hidden="true" focusable="false"><use href="#ico-gift"/></svg></div>
+            <div>
+              <div class="bonus-label">Bônus 04</div>
+              <h3 class="bonus-title">Plano de Nutrição</h3>
+            </div>
+          </article>
+
+          <article class="bonus-card reveal reveal-delay-2">
+            <div class="bonus-icon"><svg aria-hidden="true" focusable="false"><use href="#ico-gift"/></svg></div>
+            <div>
+              <div class="bonus-label">Bônus 05</div>
+              <h3 class="bonus-title">Grupo exclusivo com os melhores profissionais</h3>
+            </div>
+          </article>
+
+          <article class="bonus-card is-highlight reveal reveal-delay-3">
+            <div class="bonus-icon"><svg aria-hidden="true" focusable="false"><use href="#ico-gift"/></svg></div>
+            <div>
+              <div class="bonus-label">Exclusivo</div>
+              <h3 class="bonus-title">Os 100 primeiros terão acesso VITALÍCIO ao Curso e à Plataforma completa</h3>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. O QUE VAI MUDAR NA SUA VIDA (Página 8 do PDF) -->
+    <section class="section spotlight" id="transformacao">
+      <div class="container">
+        <div class="spotlight-inner">
+          <div class="spotlight-copy reveal">
+            <span class="section-kicker">Novos horizontes • Sargento promovido</span>
+            <h2 class="spotlight-title">O que vai mudar na sua vida</h2>
+            <div class="spotlight-line"></div>
+            <ul class="transform-list">
+              <li><span>Mais chances reais de promoção;</span><svg aria-hidden="true" focusable="false" class="check-svg"><use href="#ico-check"/></svg></li>
+              <li><span>Confiança e respeito da tropa;</span><svg aria-hidden="true" focusable="false" class="check-svg"><use href="#ico-check"/></svg></li>
+              <li><span>Clareza no que fazer todos os dias;</span><svg aria-hidden="true" focusable="false" class="check-svg"><use href="#ico-check"/></svg></li>
+              <li><span>Evolução física, mental e profissional;</span><svg aria-hidden="true" focusable="false" class="check-svg"><use href="#ico-check"/></svg></li>
+              <li><span>Sensação de estar no controle da sua vida.</span><svg aria-hidden="true" focusable="false" class="check-svg"><use href="#ico-check"/></svg></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. TESTEMUNHOS (Página 9 do PDF) -->
+    <section class="section" id="depoimentos">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker">Quem vive a farda e recomenda</span>
+          <h2 class="section-title">Testemunhos</h2>
+          <div class="section-rule"></div>
+        </div>
+
+        <div class="testimonials-grid">
+          <article role="button" tabindex="0" class="testimonial-card reveal reveal-delay-1" data-toast="Vídeo depoimento: 1º Sgt Élio (disponível na versão final).">
+            <div class="play-btn"><svg aria-hidden="true" focusable="false"><use href="#ico-play"/></svg></div>
+            <h3 class="testimonial-name">1º Sgt Élio</h3>
+            <span class="testimonial-hint">Assistir depoimento</span>
+          </article>
+
+          <article role="button" tabindex="0" class="testimonial-card reveal reveal-delay-2" data-toast="Vídeo depoimento: 1º Sgt Christiano Correia (disponível na versão final).">
+            <div class="play-btn"><svg aria-hidden="true" focusable="false"><use href="#ico-play"/></svg></div>
+            <h3 class="testimonial-name">1º Sgt Christiano Correia</h3>
+            <span class="testimonial-hint">Assistir depoimento</span>
+          </article>
+
+          <article role="button" tabindex="0" class="testimonial-card reveal reveal-delay-3" data-toast="Vídeo depoimento: Subten Aleixo (disponível na versão final).">
+            <div class="play-btn"><svg aria-hidden="true" focusable="false"><use href="#ico-play"/></svg></div>
+            <h3 class="testimonial-name">Subten Aleixo</h3>
+            <span class="testimonial-hint">Assistir depoimento</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. OPORTUNIDADE / INVESTIMENTO (Páginas 9 e 10 do PDF) -->
+    <section class="section" id="investimento">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker">Oportunidade</span>
+          <h2 class="section-title">Invista na sua promoção</h2>
+          <p class="section-subtitle">
+            Por apenas 12x de R$ 97,70 ou R$ 944,70 à vista.
+          </p>
+          <div class="section-rule"></div>
+        </div>
+
+        <div class="offer-card reveal">
+          <div class="offer-prefix">12x de</div>
+          <div class="offer-price">R$ 97,70</div>
+          <div class="offer-cash">ou R$ 944,70 à vista</div>
+
+          <ul class="offer-list">
+            <li><svg aria-hidden="true" focusable="false" class="check-svg"><use href="#ico-check"/></svg><span>Plataforma completa</span></li>
+            <li><svg aria-hidden="true" focusable="false" class="check-svg"><use href="#ico-check"/></svg><span>Time de elite</span></li>
+            <li><svg aria-hidden="true" focusable="false" class="check-svg"><use href="#ico-check"/></svg><span>Conteúdo atualizado</span></li>
+            <li><svg aria-hidden="true" focusable="false" class="check-svg"><use href="#ico-check"/></svg><span>O melhor e mais completo</span></li>
+          </ul>
+
+          <button class="btn btn-olive btn-lg" type="button" data-checkout data-toast="Link de matrícula pronto para ser conectado ao checkout.">
+            Quero ser promovido agora
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. GARANTIA (Página 10 do PDF) -->
+    <section class="warranty-section" id="garantia">
+      <div class="container">
+        <div class="warranty-card reveal">
+          <svg aria-hidden="true" focusable="false" class="warranty-icon"><use href="#ico-shield-check"/></svg>
+          <h2 class="warranty-title">Garantia</h2>
+          <div class="warranty-lines">
+            <p><strong>Risco zero pra você</strong></p>
+            <p>7 dias de garantia.</p>
+            <p>Se não gostar, devolvemos seu dinheiro.</p>
+            <p>Sem perguntas. Sem burocracia.</p>
+          </div>
+        </div>
+
+        <div class="final-motto reveal">
+          <p>
+            Promoção não é sorte. É preparo.<br>
+            <span>“Força e Honra”.</span>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11. RODAPÉ (Página 11 do PDF) -->
+    <footer class="footer" id="contato">
+      <div class="container">
+        <div class="footer-inner">
+          <a class="footer-brand" href="#inicio" aria-label="FHS — Força e Honra School">
+            <img loading="lazy" decoding="async" src="./marca/FHS_Marca_branco_2.png" alt="FHS — Força e Honra School">
+          </a>
+
+          <div class="social-links" aria-label="Redes sociais">
+            <a href="#" aria-label="Facebook" data-toast="Adicione o link do Facebook da FHS.">
+              <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="currentColor"><path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"/></svg>
+            </a>
+            <a href="#" aria-label="YouTube" data-toast="Adicione o link do YouTube da FHS.">
+              <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="currentColor"><path d="M21.8 8s-.2-1.4-.8-2c-.8-.8-1.7-.8-2.1-.9C15.9 5 12 5 12 5s-3.9 0-6.9.2c-.4 0-1.3.1-2.1.9-.6.6-.8 2-.8 2S2 9.6 2 11.2v1.5C2 14.3 2.2 16 2.2 16s.2 1.4.8 2c.8.8 1.9.8 2.4.9 1.7.1 6.6.1 6.6.1s3.9 0 6.9-.2c.4 0 1.3-.1 2.1-.9.6-.6.8-2 .8-2s.2-1.6.2-3.2v-1.5C22 9.6 21.8 8 21.8 8zM10 14.5v-5l5 2.5-5 2.5z"/></svg>
+            </a>
+            <a href="#" aria-label="Instagram" data-toast="Adicione o link do Instagram da FHS.">
+              <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+            </a>
+          </div>
+
+          <div class="footer-legal">
+            <a href="#" data-toast="Política de Privacidade da FHS.">Privacidade</a>
+            <a href="#" data-toast="Termos de Uso da FHS.">Termos de uso</a>
+          </div>
+
+          <p class="footer-copy">TODOS OS DIREITOS – Força e Honra School 2026</p>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>
